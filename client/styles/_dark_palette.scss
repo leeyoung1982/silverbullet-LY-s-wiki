@@ -1,13 +1,13 @@
 // SilverBullet Dark: base variables, plus the few specific ones whose dark
 // value doesn't follow from the light derivation.
 @mixin dark-palette {
-  --root-background-color: #15171e;
-  --root-color: #e3e5ec;
-  --subtle-color: #8c92a3;
-  --subtle-background-color: rgba(227, 229, 236, 0.06);
-  --ui-surface-border-color: #2a2e3a;
+  --root-background-color: #16181a;
+  --root-color: #f3f0ea;
+  --subtle-color: #9ba1a6;
+  --subtle-background-color: rgba(243, 240, 234, 0.06);
+  --ui-surface-border-color: #2d3236;
 
-  --ui-accent-color: #5b7cf0;
+  --ui-accent-color: #ff5a05;
   --ui-accent-contrast-color: #ffffff;
 
   --link-invalid-color: #d444f8;
@@ -15,8 +15,8 @@
   --meta-color: #5a6072;
   --meta-subtle-color: #525868;
 
-  --tone-success: #6cc487;
-  --tone-success-soft: #1c3424;
+  --tone-success: #7e9e60;
+  --tone-success-soft: #232e1c;
   --tone-warning: #e7b05a;
   --tone-warning-soft: #3a2c14;
   --tone-danger: #f08a8a;

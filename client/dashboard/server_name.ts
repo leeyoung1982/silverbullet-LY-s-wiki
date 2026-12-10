@@ -2,7 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { publicConfig } from "./public_config.ts";
 
 const nameChanged = "sb-server-name-changed";
-let currentName = "SilverBullet";
+let currentName = "Butea Wiki";
 
 export function updateServerName(name: string): void {
   currentName = name;

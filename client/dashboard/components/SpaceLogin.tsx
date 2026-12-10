@@ -202,7 +202,9 @@ export function SpaceLogin({ config }: { config: AuthConfig }) {
             onSubmit={(values) => void submit(values)}
           />
           <footer>
-            <a href="https://silverbullet.md">What is SilverBullet?</a>
+            <span class="sb-help-text">
+              Rooted in the Forest. Crafted with Flame. · Butea Studio
+            </span>
           </footer>
         </div>
       </div>

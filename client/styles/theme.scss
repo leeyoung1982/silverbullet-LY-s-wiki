@@ -10,8 +10,8 @@
 // `html` re-derives everything below.
 :where(html) {
   // Accent and primary buttons, shared by the editor, the Dashboard, the
-  // login page and the setup wizard.
-  --ui-accent-color: #0059b8;
+  // login page and the setup wizard (Butea Brand v2.2 Warm Paper + Flame).
+  --ui-accent-color: #ff5a05;
   --ui-accent-contrast-color: #fff;
   --primary-button-color: var(--ui-accent-contrast-color);
   --primary-button-background-color: var(--ui-accent-color);
@@ -20,12 +20,12 @@
       black 18%);
   --primary-button-border-color: transparent;
 
-  // Base palette
-  --root-background-color: #fcfcfd;
-  --root-color: #1f2330;
-  --subtle-color: #6e7485;
-  --subtle-background-color: rgba(31, 35, 48, 0.05);
-  --ui-surface-border-color: #e4e6ee;
+  // Base palette (Butea Warm Paper)
+  --root-background-color: #faf8f5;
+  --root-color: #202426;
+  --subtle-color: #6e6a63;
+  --subtle-background-color: rgba(32, 36, 38, 0.05);
+  --ui-surface-border-color: #e2ddd3;
 
   --link-color: var(--ui-accent-text-color);
   --link-missing-color: #c2410c;
@@ -37,8 +37,8 @@
 
   // Semantic tones for space-style: the color for text and marks,
   // -soft for backgrounds.
-  --tone-success: #1f7a43;
-  --tone-success-soft: #e2f2e7;
+  --tone-success: #5c7544;
+  --tone-success-soft: #e9efe3;
   --tone-warning: #94570a;
   --tone-warning-soft: #fbeed8;
   --tone-danger: #b4232f;
@@ -62,7 +62,7 @@
 
   --editor-width: 800px;
 
-  --ui-font: Inter, system-ui, sans-serif;
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
   --editor-font: "iA-Mono", "Menlo";
   --editor-monospace-font: "iA-Mono", "Menlo", monospace;
   --editor-font-size: 18px;

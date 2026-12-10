@@ -1,0 +1,82 @@
+name: Build Butea Wiki Release (macOS arm64)
+
+on:
+  push:
+    tags:
+      - "butea-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. butea-v3.0.1.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build-macos-arm64:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Setup Rust (aarch64-apple-darwin)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: butea-macos-arm64
+          save-if: true
+          cache-on-failure: true
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build web client & plugs
+        run: npm run build
+
+      - name: Run shell unit tests
+        run: npx vitest run client/dashboard/components/AuthHeader.test.ts client/styles/theme_variables.test.ts
+
+      - name: Build SilverBullet Rust server (macOS arm64)
+        run: cargo build --release -p silverbullet --target aarch64-apple-darwin
+
+      - name: Ad-hoc sign & package darwin-aarch64 archive
+        run: |
+          BIN="target/aarch64-apple-darwin/release/silverbullet"
+          codesign --force --sign - "$BIN"
+          codesign --verify --verbose "$BIN"
+          cp "$BIN" silverbullet
+          chmod +x silverbullet
+          zip silverbullet-server-darwin-aarch64.zip silverbullet
+          rm silverbullet
+          ls -lh silverbullet-server-darwin-aarch64.zip
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" silverbullet-server-darwin-aarch64.zip --clobber
+          else
+            gh release create "$TAG" silverbullet-server-darwin-aarch64.zip \
+              --title "Butea Wiki $TAG" \
+              --notes "Butea Studio x oOps full-shell build of SilverBullet for macOS Apple Silicon (aarch64-apple-darwin)." \
+              --latest
+          fi

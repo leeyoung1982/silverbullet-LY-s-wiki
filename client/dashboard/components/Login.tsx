@@ -7,7 +7,7 @@ import { LoginForm } from "./LoginForm.tsx";
 
 export function Login({
   onDone,
-  title = "SilverBullet",
+  title = "Butea Wiki",
 }: {
   onDone: (username: string) => void;
   title?: string;
